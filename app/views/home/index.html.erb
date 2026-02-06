@@ -1,0 +1,74 @@
+<div class="main-container">
+  <h1 class="title">Todo List</h1>
+
+  <!-- add task -->
+  <div class="add-task">
+    <h3>Add a Task</h3>
+
+    <%= form_with model: @task, url: tasks_path, local: true do |f| %>
+      <div class="form-group">
+        <%= f.text_field :content, placeholder: "Enter your task", class: "task-input", required: true %>
+        <%= f.submit "Add Task", class: "btn add-btn" %>
+      </div>
+    <% end %>
+  </div>
+
+  <hr>
+
+  <!-- own tasks -->
+  <div class="task-list">
+    <h3>Your Tasks</h3>
+
+    <% @tasks.each do |task| %>
+      <div class="task-item">
+
+        <!-- UPDATE -->
+        <%= form_with model: task, url: task_path(task), method: :patch, local: true do |f| %>
+          <div class="task-row">
+            <%= f.text_field :content, class: "task-input" %>
+            <%= f.submit "Update", class: "btn update-btn" %>
+          </div>
+        <% end %>
+
+        <!-- share form -->
+        <form action="<%= task_task_shares_path(task) %>" method="post" class="share-form">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+          <input
+            type="email"
+            name="email"
+            placeholder="Share with user email"
+            class="task-input"
+            required
+          >
+          <button type="submit" class="btn share-btn">Share</button>
+        </form>
+
+        <!-- delete -->
+        <%= button_to "Delete", task_path(task),
+              method: :delete,
+              class: "btn delete-btn",
+              data: { confirm: "Are you sure?" } %>
+      </div>
+    <% end %>
+  </div>
+
+  <hr>
+
+  <!-- shared tasks -->
+  <div class="task-list shared-task-list">
+    <h3>Shared With You</h3>
+
+    <% if @shared_tasks.any? %>
+      <% @shared_tasks.each do |task| %>
+        <div class="task-item shared-task">
+          <p class="task-text">
+            <%= task.content %>
+            (shared by <strong><%= task.user.email %></strong>)
+          </p>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-text">No tasks shared with you yet.</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="login-page"
+     style="min-height:100vh; display:flex; justify-content:center; align-items:center;
+            background:#f4f6f8; font-family:Arial, sans-serif;">
+
+  <div class="login-box"
+       style="width:350px; background:#ffffff; padding:25px; border-radius:6px;">
+
+    <h2 style="text-align:center; margin-bottom:20px;">Log in</h2>
+
+    <div class="login-form">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+        <!-- email -->
+        <div class="field" style="margin-bottom:15px;">
+          <label style="font-weight:bold;">Email</label>
+          <%= f.email_field :email,
+                autofocus: true,
+                autocomplete: "email",
+                style: "width:100%; padding:8px; margin-top:5px;
+                        border:1px solid #ccc; border-radius:4px;" %>
+        </div>
+
+        <!-- password -->
+        <div class="field" style="margin-bottom:15px;">
+          <label style="font-weight:bold;">Password</label>
+          <%= f.password_field :password,
+                autocomplete: "current-password",
+                style: "width:100%; padding:8px; margin-top:5px;
+                        border:1px solid #ccc; border-radius:4px;" %>
+        </div>
+
+        <!-- remember me -->
+        <% if devise_mapping.rememberable? %>
+          <div class="field"
+               style="display:flex; align-items:center; margin-bottom:15px;">
+            <label style="margin:0; font-size:14px;">Remember-Me</label>
+            <%= f.check_box :remember_me %>
+          </div>
+        <% end %>
+
+        <!-- submit -->
+        <div class="actions">
+          <%= f.submit "Log in",
+                style: "width:100%; padding:10px; background:#2563eb;
+                        color:white; border:none; border-radius:4px;
+                        font-weight:bold; cursor:pointer;" %>
+        </div>
+
+      <% end %>
+    </div>
+
+    <!-- devise links -->
+    <div style="margin-top:15px; text-align:center;">
+      <%= render "devise/shared/links" %>
+    </div>
+
+  </div>
+</div>

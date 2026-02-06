@@ -1,0 +1,244 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.main-container {
+  width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.add-task {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  gap: 10px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+.task-list {
+  margin-top: 20px;
+}
+
+.task-item {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+}
+
+.task-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background-color: #38c63c;
+  border-radius: 20px;
+  color: white;
+}
+
+.update-btn {
+    background-color: #6498f8;
+    border-radius: 20px;
+  color: white;
+}
+
+.delete-btn {
+  background-color: #ec4337;
+  border-radius: 20px;
+  color: white;
+  margin-top: 6px;
+}
+
+
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+}
+
+.signup-box {
+  width: 360px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.actions input {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.actions input:hover {
+  background: #1e40af;
+}
+
+.links {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.links a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+#error_explanation {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+
+.auth-links {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.auth-link {
+  margin: 5px 0;
+  color: #df4878;
+}
+
+.auth-link a {
+  color: #eb2539;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+.oauth-links {
+  margin-top: 10px;
+}
+
+.oauth-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.oauth-btn:hover {
+  background: #1f2937;
+}
+
+
+
+.share-form {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.share-btn {
+  background: #9333ea;
+  border-radius: 20px;
+}
+
+.shared-task-list {
+  margin-top: 20px;
+}
+
+.shared-task {
+  background: #f9fafb;
+}
+
+.readonly-tag {
+  font-size: 12px;
+  color: gray;
+  margin-left: 6px;
+}
+
+.empty-text {
+  color: gray;
+  font-size: 14px;
+}
